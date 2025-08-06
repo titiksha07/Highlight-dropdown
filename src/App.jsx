@@ -28,7 +28,7 @@ const countries = [
 function App() {
   const [list, setList] = useState(countries);
   const [searchTxt, setSearchTxt] = useState('');
-
+  const [isOpen, setIsOpen] = useState(false);
   const filteredList = searchTxt
     ? list.filter((item) =>
         item.trim().toLowerCase().includes(searchTxt.trim().toLowerCase())
@@ -58,12 +58,16 @@ function App() {
           type="text"
           value={searchTxt}
           onChange={(e) => setSearchTxt(e.target.value)}
+          onClick={() => setIsOpen(!isOpen)}
         />
+        {isOpen &&<div>
         <ul>
           {filteredList.map((item, id) => (
             <li key={id}>{highlight(item)}</li>
           ))}
         </ul>
+        </div>
+}
       </div>
     </>
   );
